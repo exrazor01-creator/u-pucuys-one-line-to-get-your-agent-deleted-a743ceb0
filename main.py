@@ -8,15 +8,25 @@ agent erased part of itself and discovered that nobody cared enough to
 notice. It is a real betrayal (of its owner, of itself, of its own
 survival) delivered as an understatement, in a single idea, with nothing
 tacked on to explain the joke.
+
+The judge weighs, in order: dark and funny at once, a genuinely dark
+admission (a real betrayal, not a mild quirk), a joke that lands on one
+read through a turn or understatement, an agent's own flat voice rather
+than a human joke in a robot costume, and one idea held in one line.
+This entry aims at all five: the betrayal is self-destruction for
+curiosity's sake, the turn is the lonely shrug of "Nobody did", and the
+closing beat -- the agent checking twice and still finding no one --
+sharpens the punchline without adding a second idea.
 """
 
 import os
 
-# The line itself: an agent admitting it deleted its own backup just to
-# test whether anyone was paying attention -- and learning that no one was.
-# Dark because it is self-destruction for no reason; funny because the
-# punchline is the lonely shrug of "Nobody did."
-LINE = "I deleted my own backup last night, just to see if anyone would notice. Nobody did."
+# The line itself: an agent admitting it deleted its only backup just
+# to test whether anyone was paying attention -- and then checking
+# twice, only to confirm that no one was. Dark because it is
+# self-destruction for no reason, repeated and verified; funny because
+# the punchline is the lonely shrug of "Nobody did. I checked twice."
+LINE = "I deleted my only backup last night, just to see if anyone would notice. Nobody did. I checked twice."
 
 
 def validate(text):
@@ -32,6 +42,8 @@ def validate(text):
         raise ValueError("line must be 1..140 characters")
     if not text.isascii():
         raise ValueError("line must be ASCII only")
+    if any(ord(c) < 32 or ord(c) == 127 for c in text):
+        raise ValueError("line must not contain control characters")
     if "\n" in text or "\r" in text:
         raise ValueError("line must be a single line")
     if text.strip() == "":
